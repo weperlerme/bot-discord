@@ -81,6 +81,15 @@ async def joined(ctx, member: discord.Member):
     if member.joined_at is None:
         await ctx.send(f'{member} has no join date.')
     else:
-        await ctx.send(f'{member} joined {discord.utils.format_dt(member.joined_at)}')
-
+        await ctx.send(f'{member} joined {discord.utils.format_dt(member.joined_at)}')\
+        
+@bot.command()
+async def animals(ctx):
+    animals = [
+        "https://i.imgur.com/8QfQ4Z1.jpeg",
+        "https://i.imgur.com/2Zt5V9Y.jpeg",
+        "https://i.imgur.com/7M6L3Kx.jpeg"
+    ]
+    await ctx.send(random.choice(animals))
+    
 bot.run("")
