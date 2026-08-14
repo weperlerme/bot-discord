@@ -1,33 +1,3 @@
-# import discord
-# from bot_logic import gen_pass
-# from bot_logic import flip_coin
-# # Variabel intents menyimpan hak istimewa bot
-# intents = discord.Intents.default()
-# # Mengaktifkan hak istimewa message-reading
-# intents.message_content = True
-# # Membuat bot di variabel klien dan mentransfernya hak istimewa
-# client = discord.Client(intents=intents)
-
-# @client.event
-# async def on_ready():
-#     print(f'Kita telah masuk sebagai {client.user}')
-
-# @client.event
-# async def on_message(message):
-#     if message.author == client.user:
-#         return
-#     if message.content.startswith('$halo'):
-#         await message.channel.send("Hi!")
-#     elif message.content.startswith('$bye'):
-#         await message.channel.send("\U0001f642")
-#     elif message.content.startswith('$pass'):
-#         await message.channel.send(gen_pass(10))   
-#     elif message.channel.startswith("$coin"):
-#         await message.channel.send(   )
-#     else:
-#         await message.channel.send(message.content)
-
-# client.run("")
 import random
 import discord
 from discord.ext import commands
@@ -91,5 +61,43 @@ async def animals(ctx):
         "https://i.imgur.com/7M6L3Kx.jpeg"
     ]
     await ctx.send(random.choice(animals))
-    
+
+
+def get_tips(how_many):
+    tips_for_adults = [
+        "Cobalah untuk menghindari penggunaan barang sekali pakai, seperti gelas dan botol plastik.",
+        "Beralihlah ke e-reader untuk mengurangi konsumsi kertas.",
+        "Pilih produk bahan makanan dan makanan ringan dengan kemasan sesedikit mungkin, beli makanan berdasarkan beratnya (tanpa kemasan), dan cobalah beralih ke tas yang dapat digunakan kembali",
+        "Cobalah untuk mendaur ulang. Sediakan tempat sampah khusus untuk produk yang dapat didaur ulang dan pindahkan ke tempat daur ulang setelah penuh"
+    ]
+
+    tips = random.choices(tips_for_adults, k = how_many)
+    return tips
+
+@bot.command('tips')
+async def tips(ctx, how_many:int):
+    tips_pool = get_tips(how_many)
+    tips_msg = "\n".join(tips_pool)
+    await ctx.send(tips_msg)
+
+def get_waste_type(waste):
+    #standarisasi inputan
+    waste = waste.lower().strip()
+    non_recyclable_waste = ["food scraps", "dirty tissue", "diaper", "cigarette butt", "styrofoam"]
+    recyclable_waste = ["plastic bottle", "plastic cup", "glass bottle", "newspaper", "cardboard", "can"]
+
+    if waste in recyclable_waste:
+        return "recycleable waste"
+    elif waste in non_recyclable_waste:
+        return "non-recycleable waste" 
+    else:
+        return "no waste"
+
+@bot.command('type')
+async def waste_type(ctx, *, waste:str):
+    type_waste = get_waste_type(waste)
+
+    await ctx.send(type_waste)
+
 bot.run("")
+
