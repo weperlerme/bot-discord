@@ -45,40 +45,39 @@ async def on_ready():
 
 @bot.command()
 async def hello(ctx):
-    await ctx.send(f'Hi!')
+    await ctx.send('Hi!')
 
 @bot.command()
 async def bye(ctx):
-    await ctx.send(f'\U0001f642')
+    await ctx.send('\U0001f642')
 
 @bot.command()
 async def coin(ctx):
     await ctx.send(flip_coin())
 
 @bot.command()
-async def genpass(ctx,passlength:int):
+async def genpass(ctx, passlength: int):
     await ctx.send(gen_pass(passlength))
 
 @bot.command()
-async def heh(ctx, count_heh = 5):
-    await ctx.send("he" * count_heh)
+async def heh(ctx, count_heh=5):
+    await ctx.send('he' * count_heh)
 
-@bot.command(description='For when you wanna settle the score some other way')
+@bot.command()
+async def ping(ctx):
+    await ctx.send('pong')
+
+@bot.command()
 async def choose(ctx, *choices: str):
-    """Chooses between multiple choices."""
     await ctx.send(random.choice(choices))
 
 @bot.command()
-async def repeat(ctx, times: int, content='repeating...'):
-    """Repeats a message multiple times."""
+async def repeat(ctx, times: int, *, content='repeating...'):
     for i in range(times):
         await ctx.send(content)
 
-
 @bot.command()
 async def joined(ctx, member: discord.Member):
-    """Says when a member joined."""
-    # Joined at can be None in very bizarre cases so just handle that as well
     if member.joined_at is None:
         await ctx.send(f'{member} has no join date.')
     else:
